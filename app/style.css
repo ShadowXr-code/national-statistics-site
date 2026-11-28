@@ -1,0 +1,144 @@
+/* NaijaStats — Nigeria in numbers. Original design: deep green, warm gold, cream paper. */
+:root {
+  --green: #0b3d2e;
+  --green-2: #14563f;
+  --gold: #e8a317;
+  --gold-soft: #f6e3ae;
+  --cream: #faf7f0;
+  --paper: #ffffff;
+  --ink: #1c2420;
+  --muted: #5c6b62;
+  --line: #e2dccb;
+  --red: #b3402e;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--green-2); }
+
+/* Header */
+.site-header { background: var(--green); color: #fff; }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.brand-mark {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
+  background: var(--gold); color: var(--green); font-weight: 800; font-size: 18px; letter-spacing: 0.5px;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 22px; font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.3px; }
+.brand-sub { font-size: 13px; color: var(--gold-soft); }
+
+.main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.main-nav a {
+  color: #dcebe2; text-decoration: none; font-size: 14.5px; font-weight: 600;
+  padding: 8px 11px; border-radius: 8px; white-space: nowrap;
+}
+.main-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.main-nav a.active { background: var(--gold); color: var(--green); }
+
+/* Page */
+main.wrap { padding-top: 28px; padding-bottom: 40px; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 {
+  margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px; line-height: 1.15; color: var(--green);
+}
+.page-head p { margin: 0; color: var(--muted); max-width: 72ch; font-size: 16.5px; }
+.page-head p .src { font-size: 13.5px; }
+
+/* KPI cards */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 26px;
+}
+.kpi {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px 14px;
+}
+.kpi .k-label { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.kpi .k-value { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; color: var(--green); margin: 4px 0 2px; }
+.kpi .k-note { font-size: 13.5px; color: var(--muted); }
+.kpi .k-src { font-size: 12px; color: #8a978d; margin-top: 6px; }
+
+/* Panels and charts */
+.panel {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 22px; margin-bottom: 22px;
+}
+.panel h2 { margin: 0 0 4px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; color: var(--green); }
+.panel .panel-sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.panel .src { font-size: 13px; color: #8a978d; margin: 12px 0 0; }
+.chart-wrap { position: relative; }
+canvas.chart { display: block; width: 100%; height: 260px; }
+canvas.chart.tall { height: 300px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.two-col .panel { margin-bottom: 0; }
+
+/* Fact tables */
+.fact-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.fact-table th, .fact-table td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fact-table th { font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.fact-table td.value { font-weight: 700; color: var(--green); white-space: nowrap; }
+.fact-table td.src { color: #8a978d; font-size: 13.5px; }
+
+/* Bar lists (states, sectors, crops) */
+.bar-list { list-style: none; margin: 0; padding: 0; }
+.bar-list li { display: grid; grid-template-columns: 170px 1fr 74px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid #f0ebdd; }
+.bar-list li:last-child { border-bottom: 0; }
+.bar-list .b-label { font-weight: 600; }
+.bar-list .b-label small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.bar-list .b-track { background: #efe9d6; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-list .b-fill { background: linear-gradient(90deg, var(--green-2), var(--gold)); height: 100%; border-radius: 6px; }
+.bar-list .b-value { text-align: right; font-weight: 700; color: var(--green); }
+
+/* Section links */
+.section-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 4px; }
+.section-links a {
+  display: block; background: var(--green); color: #fff; text-decoration: none;
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.section-links a:hover { background: var(--green-2); }
+.section-links strong { display: block; font-size: 16.5px; margin-bottom: 3px; }
+.section-links span { font-size: 13.5px; color: #cfe3d6; }
+
+/* Sources list */
+.source-list { columns: 2; column-gap: 28px; margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
+.source-list li { margin-bottom: 6px; break-inside: avoid; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 34px; color: var(--muted); font-size: 14px; }
+.site-footer p { margin: 0 0 10px; max-width: 90ch; }
+.foot-note { font-size: 13px; color: #8a978d; }
+
+/* Phone layout */
+@media (max-width: 760px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .section-links { grid-template-columns: 1fr 1fr; }
+  .page-head h1 { font-size: 27px; }
+  .kpi .k-value { font-size: 28px; }
+  .bar-list li { grid-template-columns: 110px 1fr 60px; gap: 8px; }
+  .source-list { columns: 1; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .main-nav a { padding: 7px 9px; font-size: 14px; }
+  canvas.chart { height: 220px; }
+}
+@media (max-width: 420px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .section-links { grid-template-columns: 1fr; }
+}
